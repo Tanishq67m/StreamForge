@@ -1,0 +1,24 @@
+{
+  "name": "streamforge",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "api-gateway",
+    "processor-worker",
+    "dashboard"
+  ],
+  "scripts": {
+    "bootstrap": "npm install",
+    "dev:api": "cd api-gateway && npm run dev",
+    "dev:worker": "cd processor-worker && npm run dev",
+    "dev:dashboard": "cd dashboard && npm run dev",
+    "dev": "concurrently \"npm:dev:api\" \"npm:dev:worker\" \"npm:dev:dashboard\"",
+    "lint": "eslint . --ext .ts,.tsx",
+    "build": "npm -w api-gateway run build && npm -w processor-worker run build && npm -w dashboard run build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "typescript": "^5.4.0",
+    "eslint": "^8.0.0"
+  }
+}
